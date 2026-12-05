@@ -1738,7 +1738,9 @@
 
 
 <body>
-
+<audio id="backgroundMusic" autoplay loop>
+    <source src="images/our-song.mp3" type="audio/mpeg">
+</audio>
 
     <!-- =====================================================
          HERO
@@ -3031,6 +3033,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 });
+/* BACKGROUND MUSIC */
+
+const music = document.getElementById("backgroundMusic");
+
+if (music) {
+    music.volume = 0.35;
+
+    // Attempt autoplay when the page loads
+    music.play().catch(function () {
+
+        // If autoplay is blocked, start after the first visitor interaction
+        document.addEventListener("click", function startMusic() {
+            music.play();
+        }, { once: true });
+
+    });
+}
 </script>
 
 </body>
